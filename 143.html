@@ -3,116 +3,85 @@
     <html lang="tr">
     <head>
         <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Bakım Formu - S-MKN.A02.03.05</title>
+        <title>Bakım - S-MKN.A02.03.05</title>
         <style>
-            body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 10px; margin: 0; }
-            .card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; margin: auto; overflow: hidden; }
-            .header { background: #24292e; color: white; padding: 20px; text-align: center; }
+            body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 10px; margin: 0; }
+            .card { background: white; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); max-width: 480px; margin: auto; overflow: hidden; }
+            .header { background: #2c3e50; color: white; padding: 20px; text-align: center; }
             .content { padding: 20px; }
-            label { display: block; margin-top: 15px; font-weight: bold; color: #333; }
-            select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 16px; box-sizing: border-box; }
-            textarea { min-height: 80px; font-family: inherit; }
-            #login-section { border-bottom: 2px dashed #eee; padding-bottom: 20px; }
+            label { display: block; margin-top: 15px; font-weight: bold; color: #2c3e50; }
+            select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+            #login-section { border-bottom: 2px solid #eee; padding-bottom: 20px; }
             #main-form { display: none; }
-            .btn-login { background: #24292e; color: white; border: none; font-weight: bold; cursor:pointer; }
-            .btn-submit { background: #28a745; color: white; border: none; margin-top: 25px; cursor: pointer; font-weight: bold; }
-            .item-group { display: none; margin-top: 15px; border-top: 2px solid #24292e; padding-top: 10px; }
+            .btn-submit { background: #27ae60; color: white; border: none; margin-top: 25px; font-weight: bold; cursor: pointer; }
+            .item-group { display: none; margin-top: 15px; background: #f9f9f9; padding: 10px; border-radius: 8px; }
             .item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-            input[type="checkbox"] { width: 28px; height: 28px; margin-right: 12px; cursor:pointer; }
-            .period-title { background: #e9ecef; padding: 5px 10px; border-radius: 4px; font-size: 0.9em; color: #003366; display: block; margin-top: 10px; font-weight:bold; }
+            input[type="checkbox"] { width: 25px; height: 25px; margin-right: 15px; }
+            .p-title { color: #2980b9; font-weight: bold; display: block; margin-bottom: 5px; }
         </style>
     </head>
     <body>
         <div class="card">
-            <div class="header"><h2 style="margin:0;">Pnömatik Pres</h2><p style="margin:5px 0 0 0;">S-MKN.A02.03.05</p></div>
+            <div class="header"><h2 style="margin:0;">Pnömatik Pres</h2><small>S-MKN.A02.03.05</small></div>
             <div class="content">
                 <div id="login-section">
-                    <label>Personel Seçin:</label>
-                    <select id="personel_secici">
-                        <option value="">İsim seçin...</option>
+                    <label>Personel:</label>
+                    <select id="user_s">
                         <option value="Ahmet Yılmaz">Ahmet Yılmaz</option><option value="Mehmet Demir">Mehmet Demir</option><option value="Sami Kaya">Sami Kaya</option><option value="Hasan Kaya">Hasan Kaya</option><option value="Operatör">Operatör</option>
                     </select>
-                    <label>Şifre:</label>
-                    <input type="password" id="sifre_input" placeholder="Şifrenizi girin">
-                    <button type="button" class="btn-login" onclick="verifyUser()">SİSTEME GİRİŞ YAP</button>
+                    <label>Şifre:</label><input type="password" id="pass_s" placeholder="****">
+                    <button onclick="login()">SİSTEME GİRİŞ</button>
                 </div>
 
-                <form id="main-form" action="https://formsubmit.co/haskaya2941@gmail.com" method="POST" onsubmit="return validateMaintenance()">
+                <form id="main-form" action="https://formsubmit.co/haskaya2941@gmail.com" method="POST" onsubmit="return checkForm()">
                     <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" id="hidden_personel" name="Personel">
+                    <input type="hidden" id="h_user" name="Personel">
                     <input type="hidden" name="Makine" value="S-MKN.A02.03.05 - Pnömatik Pres">
                     
-                    <label>Bakım Periyodu Seçin:</label>
-                    <select id="periyotSecici" name="Periyot" required onchange="periyotGuncelle()">
+                    <label>Bakım Tipi:</label>
+                    <select id="p_type" name="Periyot" required onchange="updateView()">
                         <option value="">Seçiniz...</option>
-                        <option value="1">Günlük Kontrol</option>
-                        <option value="2">Haftalık Bakım (+Günlük)</option>
-                        <option value="3">Aylık Bakım (+Haftalık, Günlük)</option>
-                        <option value="4">3 Aylık Bakım (+...)</option>
-                        <option value="5">6 Aylık Bakım (+...)</option>
-                        <option value="6">Yıllık Bakım (HEPSİ)</option>
+                        <option value="1">Günlük</option><option value="2">Haftalık</option><option value="3">Aylık</option>
+                        <option value="4">3 Aylık</option><option value="5">6 Aylık</option><option value="6">Yıllık</option>
                     </select>
 
-                    <div id="maddeler_listesi">
-    <div id="grp_1" class="item-group"><span class="period-title">⚡ GÜNLÜK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-1 Makine etrafı güvenliği alınır.Kalıp bağlantısı kontrol edilip temizlik yapılır."> <span>Madde-1 Makine etrafı güvenliği alınır.Kalıp bağlantısı kontrol edilip temizlik yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-2 Pnömatik  hatlarda kaçak ve sızdırmazlık kontrolü yapılır"> <span>Madde-2 Pnömatik  hatlarda kaçak ve sızdırmazlık kontrolü yapılır</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-3 Sistemde elektrik ile koruma varsa cift el butonu  ve acil stop  kontrolü yapılır."> <span>Madde-3 Sistemde elektrik ile koruma varsa cift el butonu  ve acil stop  kontrolü yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-4  Mekanik ve gerekli hareketli aksamın yağlanma oranı kontrol edilir.Titreme sürtünme sesi varmı bakılır."> <span>Madde-4  Mekanik ve gerekli hareketli aksamın yağlanma oranı kontrol edilir.Titreme sürtünme sesi varmı bakılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde -5  Deneme ürünü yerleştirilerek ürün testi yapılır kalite kontrol sağlanarak üretime hazır hale gelir."> <span>Madde -5  Deneme ürünü yerleştirilerek ürün testi yapılır kalite kontrol sağlanarak üretime hazır hale gelir.</span></div></div><div id="grp_2" class="item-group"><span class="period-title">📅 HAFTALIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 HAFTALIK] Günlük bakım prosedürü eksiksiz uygulanır."> <span>Günlük bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 HAFTALIK] Pres tablası ve kalıp alanı çapak/yağdan temizlenir."> <span>Pres tablası ve kalıp alanı çapak/yağdan temizlenir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 HAFTALIK] Sistem giriş hava basıncı (Manometre) kontrol edilir."> <span>Sistem giriş hava basıncı (Manometre) kontrol edilir.</span></div></div><div id="grp_3" class="item-group"><span class="period-title">📅 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 AYLIK] Haftalık bakım prosedürü eksiksiz uygulanır."> <span>Haftalık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 AYLIK] Çift el buton  güvenlik ve senkronizasyon testi yapılır."> <span>Çift el buton  güvenlik ve senkronizasyon testi yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 AYLIK] Pres mili  ve kılavuz sütunları ince yağ ile yağlanır."> <span>Pres mili  ve kılavuz sütunları ince yağ ile yağlanır.</span></div></div><div id="grp_4" class="item-group"><span class="period-title">📅 3 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 3 AYLIK] Aylık bakım prosedürü eksiksiz uygulanır."> <span>Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 3 AYLIK] Valf susturucuları  tıkanıklığa karşı kontrol edilir."> <span>Valf susturucuları  tıkanıklığa karşı kontrol edilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 3 AYLIK] Hava hortumları ve rekorlarda kaçak kontrolü yapılır."> <span>Hava hortumları ve rekorlarda kaçak kontrolü yapılır.</span></div></div><div id="grp_5" class="item-group"><span class="period-title">📅 6 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 6 AYLIK] 3 Aylık bakım prosedürü eksiksiz uygulanır."> <span>3 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 6 AYLIK] Gövde sabitleme cıvataları ve kalıp pabuçları torklanır."> <span>Gövde sabitleme cıvataları ve kalıp pabuçları torklanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 6 AYLIK] Silindir mili ve uç bağlantı boşlukları kontrol edilir."> <span>Silindir mili ve uç bağlantı boşlukları kontrol edilir.</span></div></div><div id="grp_6" class="item-group"><span class="period-title">📅 YILLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 YILLIK] 6 Aylık bakım prosedürü eksiksiz uygulanır."> <span>6 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 YILLIK] Silindir iç keçe (bypass) testi yapılır, gerekirse revize edilir."> <span>Silindir iç keçe (bypass) testi yapılır, gerekirse revize edilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 YILLIK] Çalışma basıncı ve presleme kuvveti doğrulanır."> <span>Çalışma basıncı ve presleme kuvveti doğrulanır.</span></div></div>
+                    <div id="items">
+    <div id="grp_1" class="item-group"><span class="p-title">⚡ GÜNLÜK:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[⚡ GÜNLÜK] Madde-1 Makine etrafı güvenliği alınır.Kalıp bağlantısı kontrol edilip temizlik yapılır."><span>Madde-1 Makine etrafı güvenliği alınır.Kalıp bağlantısı kontrol edilip temizlik yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[⚡ GÜNLÜK] Madde-2 Pnömatik  hatlarda kaçak ve sızdırmazlık kontrolü yapılır"><span>Madde-2 Pnömatik  hatlarda kaçak ve sızdırmazlık kontrolü yapılır</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[⚡ GÜNLÜK] Madde-3 Sistemde elektrik ile koruma varsa cift el butonu  ve acil stop  kontrolü yapılır."><span>Madde-3 Sistemde elektrik ile koruma varsa cift el butonu  ve acil stop  kontrolü yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[⚡ GÜNLÜK] Madde-4  Mekanik ve gerekli hareketli aksamın yağlanma oranı kontrol edilir.Titreme sürtünme sesi varmı bakılır."><span>Madde-4  Mekanik ve gerekli hareketli aksamın yağlanma oranı kontrol edilir.Titreme sürtünme sesi varmı bakılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[⚡ GÜNLÜK] Madde -5  Deneme ürünü yerleştirilerek ürün testi yapılır kalite kontrol sağlanarak üretime hazır hale gelir."><span>Madde -5  Deneme ürünü yerleştirilerek ürün testi yapılır kalite kontrol sağlanarak üretime hazır hale gelir.</span></div></div><div id="grp_2" class="item-group"><span class="p-title">📅 HAFTALIK:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 HAFTALIK] Günlük bakım prosedürü eksiksiz uygulanır."><span>Günlük bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 HAFTALIK] Pres tablası ve kalıp alanı çapak/yağdan temizlenir."><span>Pres tablası ve kalıp alanı çapak/yağdan temizlenir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 HAFTALIK] Sistem giriş hava basıncı (Manometre) kontrol edilir."><span>Sistem giriş hava basıncı (Manometre) kontrol edilir.</span></div></div><div id="grp_3" class="item-group"><span class="p-title">📅 AYLIK:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 AYLIK] Haftalık bakım prosedürü eksiksiz uygulanır."><span>Haftalık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 AYLIK] Çift el buton  güvenlik ve senkronizasyon testi yapılır."><span>Çift el buton  güvenlik ve senkronizasyon testi yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 AYLIK] Pres mili  ve kılavuz sütunları ince yağ ile yağlanır."><span>Pres mili  ve kılavuz sütunları ince yağ ile yağlanır.</span></div></div><div id="grp_4" class="item-group"><span class="p-title">📅 3 AYLIK:</span></div><div id="grp_5" class="item-group"><span class="p-title">📅 6 AYLIK:</span></div><div id="grp_6" class="item-group"><span class="p-title">📅 YILLIK:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 YILLIK] 6 Aylık bakım prosedürü eksiksiz uygulanır."><span>6 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 YILLIK] Silindir iç keçe (bypass) testi yapılır, gerekirse revize edilir."><span>Silindir iç keçe (bypass) testi yapılır, gerekirse revize edilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk" value="[📅 YILLIK] Çalışma basıncı ve presleme kuvveti doğrulanır."><span>Çalışma basıncı ve presleme kuvveti doğrulanır.</span></div></div>
                     </div>
-                    
-                    <label>Notlar / Tespit Edilen Arızalar:</label>
-                    <textarea name="Notlar" placeholder="Varsa eksikleri buraya yazın..."></textarea>
-
-                    <button type="submit" class="btn-submit">✅ BAKIMI KAYDET VE GÖNDER</button>
+                    <label>Notlar:</label><textarea name="Notlar"></textarea>
+                    <button type="submit" class="btn-submit">✅ BAKIMI TAMAMLA</button>
                 </form>
             </div>
         </div>
-
         <script>
-        const passwords = {'Ahmet Yılmaz': '1111', 'Mehmet Demir': '2222', 'Sami Kaya': '3333', 'Hasan Kaya': '1234', 'Operatör': '0000'};
-
-        function verifyUser() {
-            const user = document.getElementById('personel_secici').value;
-            const pass = document.getElementById('sifre_input').value;
-            if (user && passwords[user] === pass) {
-                document.getElementById('login-section').style.display = 'none';
-                document.getElementById('main-form').style.display = 'block';
-                document.getElementById('hidden_personel').value = user;
-            } else { alert("Hatalı kullanıcı veya şifre!"); }
+        const creds = {'Ahmet Yılmaz': '1111', 'Mehmet Demir': '2222', 'Sami Kaya': '3333', 'Hasan Kaya': '1234', 'Operatör': '0000'};
+        function login() {
+            const u = document.getElementById('user_s').value;
+            if(creds[u] === document.getElementById('pass_s').value) {
+                document.getElementById('login-section').style.display='none';
+                document.getElementById('main-form').style.display='block';
+                document.getElementById('h_user').value = u;
+            } else { alert("Hatalı Şifre!"); }
         }
-
-        function periyotGuncelle() {
-            const seviye = parseInt(document.getElementById("periyotSecici").value);
-            const groups = document.querySelectorAll('.item-group');
-            groups.forEach(g => g.style.display = 'none');
-            
-            if (seviye) {
-                for (let i = 1; i <= seviye; i++) {
-                    const target = document.getElementById("grp_" + i);
-                    if(target) target.style.display = "block";
-                }
+        function updateView() {
+            const s = parseInt(document.getElementById("p_type").value);
+            for(let i=1; i<=6; i++) {
+                const g = document.getElementById("grp_"+i);
+                if(g) g.style.display = i <= s ? "block" : "none";
             }
         }
-
-        function validateMaintenance() {
-            const seviye = parseInt(document.getElementById("periyotSecici").value);
-            let visibleCheckboxes = [];
-            
-            for (let i = 1; i <= seviye; i++) {
-                const group = document.getElementById("grp_" + i);
-                if (group) {
-                    const checks = group.querySelectorAll('.chk-box');
-                    checks.forEach(c => visibleCheckboxes.push(c));
-                }
+        function checkForm() {
+            const s = parseInt(document.getElementById("p_type").value);
+            let checks = [];
+            for(let i=1; i<=s; i++) {
+                const g = document.getElementById("grp_"+i);
+                if(g) g.querySelectorAll('.chk').forEach(c => checks.push(c));
             }
-
-            const allChecked = visibleCheckboxes.every(cb => cb.checked);
-
-            if (!allChecked) {
-                alert("⚠️ HATA: Seçtiğiniz periyoda ait " + visibleCheckboxes.length + " maddenin tamamını işaretlemeden kayıt yapamazsınız!");
+            if(!checks.every(c => c.checked)) {
+                alert("HATA: Bu periyottaki tüm maddeleri işaretlemelisiniz!");
                 return false;
             }
             return true;
         }
-        </script>
-    </body>
-    </html>
+        </script></body></html>
     
