@@ -5,7 +5,7 @@
         <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Bakım Formu - S-MKN.A09.05.03</title>
         <style>
-            body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 15px; margin: 0; }
+            body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 10px; margin: 0; }
             .card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; margin: auto; overflow: hidden; }
             .header { background: #24292e; color: white; padding: 20px; text-align: center; }
             .content { padding: 20px; }
@@ -18,9 +18,8 @@
             .btn-submit { background: #28a745; color: white; border: none; margin-top: 25px; cursor: pointer; font-weight: bold; }
             .item-group { display: none; margin-top: 15px; border-top: 2px solid #24292e; padding-top: 10px; }
             .item { display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-            input[type="checkbox"] { width: 26px; height: 26px; margin-right: 12px; cursor:pointer; }
+            input[type="checkbox"] { width: 28px; height: 28px; margin-right: 12px; cursor:pointer; }
             .period-title { background: #e9ecef; padding: 5px 10px; border-radius: 4px; font-size: 0.9em; color: #003366; display: block; margin-top: 10px; font-weight:bold; }
-            .error-box { color: #dc3545; background: #f8d7da; padding: 10px; border-radius: 6px; display: none; margin-top: 15px; font-weight: bold; text-align: center; }
         </style>
     </head>
     <body>
@@ -35,7 +34,7 @@
                     </select>
                     <label>Şifre:</label>
                     <input type="password" id="sifre_input" placeholder="Şifrenizi girin">
-                    <button type="button" class="btn-login" onclick="verifyUser()">GİRİŞ YAP</button>
+                    <button type="button" class="btn-login" onclick="verifyUser()">SİSTEME GİRİŞ YAP</button>
                 </div>
 
                 <form id="main-form" action="https://formsubmit.co/haskaya2941@gmail.com" method="POST" onsubmit="return validateMaintenance()">
@@ -44,26 +43,25 @@
                     <input type="hidden" id="hidden_personel" name="Personel">
                     <input type="hidden" name="Makine" value="S-MKN.A09.05.03 - Dalma Erozyon(elar) ZNC 325">
                     
-                    <label>Bakım Tipi Seçin:</label>
+                    <label>Bakım Periyodu Seçin:</label>
                     <select id="periyotSecici" name="Periyot" required onchange="periyotGuncelle()">
                         <option value="">Seçiniz...</option>
                         <option value="1">Günlük Kontrol</option>
                         <option value="2">Haftalık Bakım (+Günlük)</option>
-                        <option value="3">Aylık Bakım (+Haftalık...)</option>
-                        <option value="4">3 Aylık Bakım (+Aylık...)</option>
+                        <option value="3">Aylık Bakım (+Haftalık, Günlük)</option>
+                        <option value="4">3 Aylık Bakım (+...)</option>
                         <option value="5">6 Aylık Bakım (+...)</option>
                         <option value="6">Yıllık Bakım (HEPSİ)</option>
                     </select>
 
                     <div id="maddeler_listesi">
-    <div id="grp_1" class="item-group"><span class="period-title">⚡ GÜNLÜK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[⚡ GÜNLÜK] Madde-1 Vardiya sonunda veya başında temizlik yapılarak makine üzerindeki yabancı maddeler kaldırılır."> <span>Madde-1 Vardiya sonunda veya başında temizlik yapılarak makine üzerindeki yabancı maddeler kaldırılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[⚡ GÜNLÜK] Madde-2 Dielektrik yağ seviyesi kontrol edilir."> <span>Madde-2 Dielektrik yağ seviyesi kontrol edilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[⚡ GÜNLÜK] Madde-3 Z ekseni körüğünde yırtık varmı bakılır.(ZCN için)"> <span>Madde-3 Z ekseni körüğünde yırtık varmı bakılır.(ZCN için)</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[⚡ GÜNLÜK] Madde-4 Elektrot tutucu ve havuz dibinde siyah karbon çamuru varsa temizlenir."> <span>Madde-4 Elektrot tutucu ve havuz dibinde siyah karbon çamuru varsa temizlenir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[⚡ GÜNLÜK] Madde-5 Filtre basınç kontrolü makine çalışırken yapılır."> <span>Madde-5 Filtre basınç kontrolü makine çalışırken yapılır.</span></div></div><div id="grp_2" class="item-group"><span class="period-title">📅 HAFTALIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 HAFTALIK] Günlük bakım prosedürü eksiksiz uygulanır."> <span>Günlük bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 HAFTALIK] Dielektrik sıvı seviyesi kontrol edilir, tank dibindeki metal çamuru temizlenir."> <span>Dielektrik sıvı seviyesi kontrol edilir, tank dibindeki metal çamuru temizlenir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 HAFTALIK] Manyetik seperatör temizlenir ve sistem basıncı kontrol edilir."> <span>Manyetik seperatör temizlenir ve sistem basıncı kontrol edilir.</span></div></div><div id="grp_3" class="item-group"><span class="period-title">📅 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 AYLIK] Haftalık bakım prosedürü eksiksiz uygulanır."> <span>Haftalık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 AYLIK] Kağıt filtre basınç değerleri kontrol edilir, gerekirse değiştirilir."> <span>Kağıt filtre basınç değerleri kontrol edilir, gerekirse değiştirilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 AYLIK] Yangın söndürme sistemi ve alev sensörlerinin testi yapılır."> <span>Yangın söndürme sistemi ve alev sensörlerinin testi yapılır.</span></div></div><div id="grp_4" class="item-group"><span class="period-title">📅 3 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 3 AYLIK] Aylık bakım prosedürü eksiksiz uygulanır."> <span>Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 3 AYLIK] Elektrot kafası (Z) ve tabla (X-Y) kızakları/vidalı milleri yağlanır."> <span>Elektrot kafası (Z) ve tabla (X-Y) kızakları/vidalı milleri yağlanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 3 AYLIK] Pano soğutma fanları ve hava girişleri temizlenir."> <span>Pano soğutma fanları ve hava girişleri temizlenir.</span></div></div><div id="grp_5" class="item-group"><span class="period-title">📅 6 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 6 AYLIK] 3 Aylık bakım prosedürü eksiksiz uygulanır."> <span>3 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 6 AYLIK] Dielektrik sıvısı analiz edilir (Viskozite/Kirlilik), gerekirse değiştirilir."> <span>Dielektrik sıvısı analiz edilir (Viskozite/Kirlilik), gerekirse değiştirilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 6 AYLIK] Kafa (Z-Ekseni) diklik ayarı ve tabla paralelliği kontrol edilir."> <span>Kafa (Z-Ekseni) diklik ayarı ve tabla paralelliği kontrol edilir.</span></div></div><div id="grp_6" class="item-group"><span class="period-title">📅 YILLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 YILLIK] 6 Aylık bakım prosedürü eksiksiz uygulanır."> <span>6 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 YILLIK] Jeneratör güç ünitesi temizliği ve elektrik bağlantı kontrolü yapılır."> <span>Jeneratör güç ünitesi temizliği ve elektrik bağlantı kontrolü yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-item" value="[📅 YILLIK] Eksenlerin mekanik geometrisi ve boşluk (Backlash) ayarları kontrol edilir."> <span>Eksenlerin mekanik geometrisi ve boşluk (Backlash) ayarları kontrol edilir.</span></div></div>
+    <div id="grp_1" class="item-group"><span class="period-title">⚡ GÜNLÜK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-1 Vardiya sonunda veya başında temizlik yapılarak makine üzerindeki yabancı maddeler kaldırılır."> <span>Madde-1 Vardiya sonunda veya başında temizlik yapılarak makine üzerindeki yabancı maddeler kaldırılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-2 Dielektrik yağ seviyesi kontrol edilir."> <span>Madde-2 Dielektrik yağ seviyesi kontrol edilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-3 Z ekseni körüğünde yırtık varmı bakılır.(ZCN için)"> <span>Madde-3 Z ekseni körüğünde yırtık varmı bakılır.(ZCN için)</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-4 Elektrot tutucu ve havuz dibinde siyah karbon çamuru varsa temizlenir."> <span>Madde-4 Elektrot tutucu ve havuz dibinde siyah karbon çamuru varsa temizlenir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[⚡ GÜNLÜK] Madde-5 Filtre basınç kontrolü makine çalışırken yapılır."> <span>Madde-5 Filtre basınç kontrolü makine çalışırken yapılır.</span></div></div><div id="grp_2" class="item-group"><span class="period-title">📅 HAFTALIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 HAFTALIK] Günlük bakım prosedürü eksiksiz uygulanır."> <span>Günlük bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 HAFTALIK] Dielektrik sıvı seviyesi kontrol edilir, tank dibindeki metal çamuru temizlenir."> <span>Dielektrik sıvı seviyesi kontrol edilir, tank dibindeki metal çamuru temizlenir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 HAFTALIK] Manyetik seperatör temizlenir ve sistem basıncı kontrol edilir."> <span>Manyetik seperatör temizlenir ve sistem basıncı kontrol edilir.</span></div></div><div id="grp_3" class="item-group"><span class="period-title">📅 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 AYLIK] Haftalık bakım prosedürü eksiksiz uygulanır."> <span>Haftalık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 AYLIK] Kağıt filtre basınç değerleri kontrol edilir, gerekirse değiştirilir."> <span>Kağıt filtre basınç değerleri kontrol edilir, gerekirse değiştirilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 AYLIK] Yangın söndürme sistemi ve alev sensörlerinin testi yapılır."> <span>Yangın söndürme sistemi ve alev sensörlerinin testi yapılır.</span></div></div><div id="grp_4" class="item-group"><span class="period-title">📅 3 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 3 AYLIK] Aylık bakım prosedürü eksiksiz uygulanır."> <span>Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 3 AYLIK] Elektrot kafası (Z) ve tabla (X-Y) kızakları/vidalı milleri yağlanır."> <span>Elektrot kafası (Z) ve tabla (X-Y) kızakları/vidalı milleri yağlanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 3 AYLIK] Pano soğutma fanları ve hava girişleri temizlenir."> <span>Pano soğutma fanları ve hava girişleri temizlenir.</span></div></div><div id="grp_5" class="item-group"><span class="period-title">📅 6 AYLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 6 AYLIK] 3 Aylık bakım prosedürü eksiksiz uygulanır."> <span>3 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 6 AYLIK] Dielektrik sıvısı analiz edilir (Viskozite/Kirlilik), gerekirse değiştirilir."> <span>Dielektrik sıvısı analiz edilir (Viskozite/Kirlilik), gerekirse değiştirilir.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 6 AYLIK] Kafa (Z-Ekseni) diklik ayarı ve tabla paralelliği kontrol edilir."> <span>Kafa (Z-Ekseni) diklik ayarı ve tabla paralelliği kontrol edilir.</span></div></div><div id="grp_6" class="item-group"><span class="period-title">📅 YILLIK Maddeleri:</span><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 YILLIK] 6 Aylık bakım prosedürü eksiksiz uygulanır."> <span>6 Aylık bakım prosedürü eksiksiz uygulanır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 YILLIK] Jeneratör güç ünitesi temizliği ve elektrik bağlantı kontrolü yapılır."> <span>Jeneratör güç ünitesi temizliği ve elektrik bağlantı kontrolü yapılır.</span></div><div class="item"><input type="checkbox" name="Yapilan_Islemler[]" class="chk-box" value="[📅 YILLIK] Eksenlerin mekanik geometrisi ve boşluk (Backlash) ayarları kontrol edilir."> <span>Eksenlerin mekanik geometrisi ve boşluk (Backlash) ayarları kontrol edilir.</span></div></div>
                     </div>
-                    <div id="error-box" class="error-box">⚠️ Lütfen listedeki tüm maddeleri işaretleyin!</div>
                     
-                    <label>Notlar / Eksik Hususlar:</label>
-                    <textarea name="Notlar" placeholder="Varsa arıza veya eksikleri yazın..."></textarea>
+                    <label>Notlar / Tespit Edilen Arızalar:</label>
+                    <textarea name="Notlar" placeholder="Varsa eksikleri buraya yazın..."></textarea>
 
-                    <button type="submit" class="btn-submit">✅ KAYDI TAMAMLA VE GÖNDER</button>
+                    <button type="submit" class="btn-submit">✅ BAKIMI KAYDET VE GÖNDER</button>
                 </form>
             </div>
         </div>
@@ -78,7 +76,7 @@
                 document.getElementById('login-section').style.display = 'none';
                 document.getElementById('main-form').style.display = 'block';
                 document.getElementById('hidden_personel').value = user;
-            } else { alert("Hatalı şifre!"); }
+            } else { alert("Hatalı kullanıcı veya şifre!"); }
         }
 
         function periyotGuncelle() {
@@ -96,28 +94,22 @@
 
         function validateMaintenance() {
             const seviye = parseInt(document.getElementById("periyotSecici").value);
-            const errorBox = document.getElementById("error-box");
+            let visibleCheckboxes = [];
             
-            let currentVisibleCheckboxes = [];
             for (let i = 1; i <= seviye; i++) {
                 const group = document.getElementById("grp_" + i);
                 if (group) {
-                    const checks = group.querySelectorAll('.chk-item');
-                    checks.forEach(c => currentVisibleCheckboxes.push(c));
+                    const checks = group.querySelectorAll('.chk-box');
+                    checks.forEach(c => visibleCheckboxes.push(c));
                 }
             }
 
-            // Herhangi bir kutu işaretlenmemiş mi kontrol et
-            const allChecked = currentVisibleCheckboxes.every(cb => cb.checked);
+            const allChecked = visibleCheckboxes.every(cb => cb.checked);
 
             if (!allChecked) {
-                errorBox.style.display = "block";
-                window.scrollTo(0, document.body.scrollHeight);
-                alert("HATA: Seçtiğiniz periyoda ait tüm maddeleri işaretlemeniz zorunludur!");
+                alert("⚠️ HATA: Seçtiğiniz periyoda ait " + visibleCheckboxes.length + " maddenin tamamını işaretlemeden kayıt yapamazsınız!");
                 return false;
             }
-            
-            errorBox.style.display = "none";
             return true;
         }
         </script>
